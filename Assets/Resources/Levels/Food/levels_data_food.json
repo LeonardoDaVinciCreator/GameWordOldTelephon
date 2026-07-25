@@ -1,0 +1,32 @@
+{
+  "Levels": [
+    {
+      "Id": "food_1",
+      "WordKey": "food_1_word",
+      "HintKeys": ["food_1_hint1", "food_1_hint2", "food_1_hint3", "food_1_hint4"],
+      "Difficulty": 1,
+      "Points": 100
+    },
+    {
+      "Id": "food_2",
+      "WordKey": "food_2_word",
+      "HintKeys": ["food_2_hint1", "food_2_hint2", "food_2_hint3", "food_2_hint4"],
+      "Difficulty": 1,
+      "Points": 100
+    },
+    {
+      "Id": "food_3",
+      "WordKey": "food_3_word",
+      "HintKeys": ["food_3_hint1", "food_3_hint2", "food_3_hint3", "food_3_hint4"],
+      "Difficulty": 1,
+      "Points": 100
+    },
+    {
+      "Id": "food_4",
+      "WordKey": "food_4_word",
+      "HintKeys": ["food_4_hint1", "food_4_hint2", "food_4_hint3", "food_4_hint4"],
+      "Difficulty": 2,
+      "Points": 150
+    }
+  ]
+}
