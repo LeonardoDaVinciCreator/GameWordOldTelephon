@@ -19,7 +19,24 @@ namespace Localization
             base.Awake();
 
             _langData.Initialize();
+
+            LocalizationSettings.SelectedLocaleChanged += OnSelectedLocaleChanged;
+
             LoadLanguage();
+        }
+
+        private void OnDestroy()
+        {
+            LocalizationSettings.SelectedLocaleChanged -= OnSelectedLocaleChanged;
+        }
+
+        private void OnSelectedLocaleChanged(Locale newLocale)
+        {
+            string langCode = newLocale.Identifier.Code;
+            _currentLanguage = langCode;
+            PlayerPrefs.SetString("Language", _currentLanguage);
+            PlayerPrefs.Save();
+            Events.EventSystem.RaiseLanguageChanged();
         }
 
         private void LoadLanguage()
@@ -94,6 +111,11 @@ namespace Localization
             return _langData != null 
                 ? _langData.GetLanguageDisplayName(langCode) 
                 : langCode;
+        }
+
+        public string GetCurrentAlphabet()
+        {
+            return _langData.GetAlphabet(_currentLanguage);
         }
     }
 }

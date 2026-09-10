@@ -31,7 +31,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2398113386498
-    m_Localized: Things
+    m_Localized: Animals
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3884821477740544
+    m_Localized: Transport
     m_Metadata:
       m_Items: []
   references:

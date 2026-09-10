@@ -1,17 +1,17 @@
 Key,Id,English(en),Russian(ru)
-food_1_hint1,1,fruit,фрукт
-food_1_hint2,2,red or green,красное или зелёное
-food_1_hint3,3,grows on a tree,растёт на дереве
-food_1_hint4,4,made into juice,из него делают сок
-food_2_hint1,5,baked goods,выпечка
-food_2_hint2,6,white or black,белый или чёрный
-food_2_hint3,7,made of flour,из муки
-food_2_hint4,8,eaten with soup,едят с супом
-food_3_hint1,9,beverage,напиток
-food_3_hint2,10,white,белое
-food_3_hint3,11,from a cow,от коровы
-food_3_hint4,12,added to coffee,добавляют в кофе
-food_4_hint1,13,dairy product,молочный продукт
-food_4_hint2,14,yellow,жёлтый
-food_4_hint3,15,with holes,с дырками
-food_4_hint4,16,used in pizza,используют в пицце
+"food_1_hint1",1,"fruit","фрукт"
+"food_1_hint2",2,"red or green","красное или зелёное"
+"food_1_hint3",3,"grows on a tree","растёт на дереве"
+"food_1_hint4",4,"made into juice","из него делают сок"
+"food_2_hint1",5,"baked goods","выпечка"
+"food_2_hint2",6,"white or black","белый или чёрный"
+"food_2_hint3",7,"made of flour","из муки"
+"food_2_hint4",8,"eaten with soup","едят с супом"
+"food_3_hint1",9,"beverage","напиток"
+"food_3_hint2",10,"white","белое"
+"food_3_hint3",11,"from a cow","от коровы"
+"food_3_hint4",12,"added to coffee","добавляют в кофе"
+"food_4_hint1",13,"dairy product","молочный продукт"
+"food_4_hint2",14,"yellow","жёлтый"
+"food_4_hint3",15,"with holes","с дырками"
+"food_4_hint4",16,"used in pizza","используют в пицце"

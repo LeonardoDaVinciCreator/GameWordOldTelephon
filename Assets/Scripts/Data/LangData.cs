@@ -51,6 +51,14 @@ namespace Data
             
             return langCode;
         }
+
+        public string GetAlphabet(string langCode)
+        {
+            if (_languageDict == null) Initialize();
+            if (_languageDict != null && _languageDict.TryGetValue(langCode, out var entry))
+                return entry.Alphabet;
+            return "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        }
     }
 
     [Serializable]
@@ -64,5 +72,7 @@ namespace Data
         
         [Tooltip("Отображаемое название на языке")]
         public string DisplayName;
+
+        public string Alphabet;
     }
 }

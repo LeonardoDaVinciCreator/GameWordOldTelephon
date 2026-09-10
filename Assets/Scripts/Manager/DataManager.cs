@@ -34,6 +34,7 @@ namespace Manager
         [Header("Пути к папкам данных в Resources")]
         [Tooltip("Начальная папка уровней")]
         [SerializeField] private string _levelsFolder = "Levels";
+        [SerializeField] private string _nameJson = "levels_data";
         [SerializeField] private List<LevelCategory> _categories = new ();
 
         //Текущий список уровней
@@ -62,8 +63,9 @@ namespace Manager
             }
 
             string folderPath = $"{_levelsFolder}/{config.Category.ToString()}";
+            string filePath = folderPath + "/" + _nameJson;
 
-            TextAsset jsonFile = Resources.Load<TextAsset>(folderPath);
+            TextAsset jsonFile = Resources.Load<TextAsset>(filePath);
 
             if(jsonFile == null)
             {

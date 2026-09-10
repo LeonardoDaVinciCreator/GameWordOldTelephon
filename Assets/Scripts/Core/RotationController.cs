@@ -29,6 +29,7 @@ namespace Core
 
         public void SetLetters(char[] letters)
         {
+            if (rectTransform == null) return;
             currentSectors = new char?[totalSectors];
             int count = Mathf.Min(letters.Length, totalSectors);
             for (int i = 0; i < count; i++)
@@ -103,6 +104,7 @@ namespace Core
 
         public void ResetDrum()
         {
+            if (rectTransform == null) return;
             currentAngle = 0f;
             rectTransform.rotation = Quaternion.identity;
             if (currentTweener != null && currentTweener.IsActive())

@@ -24,11 +24,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2398113386497
-    m_Key: ui_food
+    m_Key: category_food
     m_Metadata:
       m_Items: []
   - m_Id: 2398113386498
-    m_Key: ui_things
+    m_Key: category_animals
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3884821477740544
+    m_Key: category_transport
     m_Metadata:
       m_Items: []
   m_Metadata:

@@ -16,5 +16,8 @@ namespace Events
 
         public static event Action<int> OnHintIndexChanged;
         public static void RaiseHintIndexChanged(int index) => OnHintIndexChanged?.Invoke(index);
+
+        public static event Action OnWordReset;
+        public static void RaiseWordReset() => OnWordReset?.Invoke();
     }
 }

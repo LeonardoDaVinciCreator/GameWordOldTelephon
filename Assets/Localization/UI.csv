@@ -1,5 +1,23 @@
-Key,English(en),Russian(ru)
-ui_hint,Hint,Подсказка
-ui_main_menu,Main Menu,Главное меню
-ui_food,Food,Еда
-ui_things,Things,Вещи
+Key,Id,Russian(ru)
+"theme_fruit",10669412352,"Фрукты"
+"ui_settings_title",280508847247360,"Настройки"
+"ui_settings_music",280530133340160,"Музыка"
+"ui_settings_sound",280562769219584,"Звуки"
+"ui_settings_continue",280568750297088,"Продолжить"
+"ui_settings_main_menu",280571795361792,"Главное меню"
+"ui_finish_title",280602422169600,"Тема пройдена!"
+"ui_finish_restart",280630427537408,"Пройти заново"
+"ui_main_title",280650000000000,"Главное меню"
+"ui_main_start",280660000000000,"Начать"
+"ui_main_settings",280670000000000,"Настройки"
+"ui_main_quit",280680000000000,"Выйти"
+"ui_game_next",280690000000000,"Далее"
+"ui_game_menu",280700000000000,"Меню"
+"ui_game_finish",292116470321152,"Завершить квиз"
+"time_label",11938939580600320,"Время"
+"time_text",11938493344403456,"Время: {0:F1} сек"
+"score_label",11938880050843648,"Счёт"
+"score_text",11938738807656448,"Пройдено {0:F1}"
+"best_time_label",11939310411599872,
+"best_score_label",11939335271239680,
+"best_score_text",11939407295827968,
