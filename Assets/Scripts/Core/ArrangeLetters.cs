@@ -7,7 +7,7 @@ public class ArrangeLetters : MonoBehaviour
 
     [Header("Настройки")]
     [SerializeField] private Transform centerPoint;    // центр вращения
-    [SerializeField] private float radius = 200f;      // радиус
+    [SerializeField] private float radius = 133.7f;      // радиус
     [SerializeField] private int totalSlots = 12;      // всего секторов (12)
     [SerializeField] private int[] emptySlots = { 10, 11 }; // индексы пустых секторов (10 и 11)
     [SerializeField] private bool arrangeOnStart = true;
@@ -62,8 +62,15 @@ public class ArrangeLetters : MonoBehaviour
             float angle = startAngle - i * angleStep;
             float rad = angle * Mathf.Deg2Rad;
 
-            Vector3 pos = new Vector3(Mathf.Cos(rad), Mathf.Sin(rad), 0) * radius;
-            obj.transform.position = centerPoint.position + pos;
+            Vector2 localOffset = new Vector2(Mathf.Cos(rad), Mathf.Sin(rad)) * radius;
+
+            RectTransform rect = obj.GetComponent<RectTransform>();
+
+            if (rect != null)
+            {
+                Vector3 worldPos = centerPoint.TransformPoint(localOffset);
+                rect.localPosition = rect.parent.InverseTransformPoint(worldPos);
+            }
 
             letterIndex++;
         }
