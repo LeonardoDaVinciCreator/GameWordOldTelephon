@@ -38,6 +38,26 @@ MonoBehaviour:
     m_Localized: Transport
     m_Metadata:
       m_Items: []
+  - m_Id: 52229253434159104
+    m_Localized: Try again!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 52229235595784192
+    m_Localized: Great job!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 52229214582321152
+    m_Localized: Main Menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 52229111087869952
+    m_Localized: Restart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 52229071741104128
+    m_Localized: Result
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

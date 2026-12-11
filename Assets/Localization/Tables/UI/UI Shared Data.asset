@@ -35,6 +35,26 @@ MonoBehaviour:
     m_Key: category_transport
     m_Metadata:
       m_Items: []
+  - m_Id: 52229071741104128
+    m_Key: ui_result_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 52229111087869952
+    m_Key: ui_result_restart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 52229214582321152
+    m_Key: ui_result_main_menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 52229235595784192
+    m_Key: ui_result_win_message
+    m_Metadata:
+      m_Items: []
+  - m_Id: 52229253434159104
+    m_Key: ui_result_lose_message
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -1,0 +1,11 @@
+Key,Id,English(en),Russian(ru)
+"ui_hint",2398088220672,"Hint","Подсказка"
+"ui_main_menu",2398113386496,"Main Menu","Главное меню"
+"category_food",2398113386497,"Food","Еда"
+"category_animals",2398113386498,"Animals","Животные"
+"category_transport",3884821477740544,"Transport","Транспорт"
+"ui_result_title",52229071741104128,"Result","Результат"
+"ui_result_restart",52229111087869952,"Restart","Заново"
+"ui_result_main_menu",52229214582321152,"Main Menu","В меню"
+"ui_result_win_message",52229235595784192,"Great job!","Отлично!"
+"ui_result_lose_message",52229253434159104,"Try again!","Попробуй ещё!"

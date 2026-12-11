@@ -6,12 +6,9 @@ namespace UI.Base
 {
     public abstract class BasePanelView : MonoBehaviour
     {
+        [SerializeField] private GameObject _panel;
         [SerializeField] protected TMP_Text _titleText;
-        [SerializeField] protected Animator _animator;
-
-        [SerializeField] protected Button _closeButton;
-
-        public Button CloseButton => _closeButton;
+        [SerializeField] protected Animator _animator;        
 
         protected static readonly int ShowTrigger = Animator.StringToHash("Show");
         protected static readonly int HideTrigger = Animator.StringToHash("Hide");
@@ -23,7 +20,7 @@ namespace UI.Base
             if (_animator != null && _animator.runtimeAnimatorController != null)
                 _animator.SetTrigger(ShowTrigger);
             else
-                gameObject.SetActive(true);
+                _panel.SetActive(true);
         }
 
         public virtual void Hide()
@@ -31,7 +28,7 @@ namespace UI.Base
             if (_animator != null && _animator.runtimeAnimatorController != null)
                 _animator.SetTrigger(HideTrigger);
             else
-                gameObject.SetActive(false);
+                _panel.SetActive(false);
         }
 
         public virtual void PlayTypewriterAnimation(string text)

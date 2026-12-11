@@ -16,11 +16,7 @@ namespace UI.Base
             EventSystem.OnLanguageChanged += OnLanguageChanged;
         }
 
-        protected virtual void Initialize()
-        {
-            if (_view != null && _view.CloseButton != null)
-                _view.CloseButton.onClick.AddListener(OnClose);
-        }
+        protected virtual void Initialize(){ }
         
         protected virtual void OnLanguageChanged() { }
         
@@ -29,7 +25,7 @@ namespace UI.Base
             _view?.Hide();
         }
 
-        protected void OnDestroy()
+        protected virtual void OnDestroy()
         {
             EventSystem.OnLanguageChanged -= OnLanguageChanged;
         }

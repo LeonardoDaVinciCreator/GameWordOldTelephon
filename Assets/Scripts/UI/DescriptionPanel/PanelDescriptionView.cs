@@ -12,7 +12,10 @@ namespace UI.PanelDescription
 {
     public class PanelDescriptionView : BasePanelView
     {        
-        [SerializeField] private TMP_Text _descriptionText;              
+        [SerializeField] private TMP_Text _descriptionText; 
+
+        [SerializeField] protected Button _closeButton;
+        public Button CloseButton => _closeButton;             
 
         public void SetDescription(string description) 
         {

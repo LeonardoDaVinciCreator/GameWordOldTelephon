@@ -8,6 +8,7 @@ using Manager;
 using Data;
 using Localization;
 using System;
+using System.Text;
 
 public class WordGameController : MonoBehaviour
 {
@@ -26,8 +27,8 @@ public class WordGameController : MonoBehaviour
     [SerializeField] private float _hintTypeSpeed = 0.05f;
 
     [Header("Настройки")]
-    [SerializeField] private int maxWordLength = 5;
-    [SerializeField] private string targetWord = "ПРИВЕТ";
+    [SerializeField] private int _maxWordLength = 5;
+    [SerializeField] private string _targetWord;
 
     [Header("Анимации")]
     [SerializeField] private float letterPopDuration = 0.4f;
@@ -38,12 +39,13 @@ public class WordGameController : MonoBehaviour
 
     private List<LetterSlot> slots = new List<LetterSlot>();
     private int currentSlotIndex = 0;
-    private char? previousLetter = null;
     private bool isProcessing = false;
 
     private List<string> _hints = new List<string>();
     private int _hintIndex = 0;
     private bool _isHintPanelOpen = false;
+
+    private readonly StringBuilder _sb = new StringBuilder(64);
 
     private LevelDataJson _currentLevel;
     private Coroutine _typeCoroutine;
@@ -54,7 +56,7 @@ public class WordGameController : MonoBehaviour
         if (rotationController != null)
             rotationController.OnLetterSelected += OnLetterSelected;
 
-        CreateSlots(targetWord.Length);
+        CreateSlots(_targetWord.Length);
         AnimateCurrentSlot();
 
         Events.EventSystem.OnLevelSelected += LoadLevel;
@@ -95,7 +97,7 @@ public class WordGameController : MonoBehaviour
     public void LoadLevel(LevelDataJson level)
     {
         _currentLevel = level;
-        targetWord = DataManager.Instance.GetLocalizedWord(level);
+        _targetWord = DataManager.Instance.GetLocalizedWord(level);
         _hints = DataManager.Instance.GetLocalizedHints(level);
 
         Debug.Log($"Загружено подсказок: {_hints.Count}");
@@ -104,10 +106,9 @@ public class WordGameController : MonoBehaviour
         _hintIndex = 0;
 
         isProcessing = false;
-        previousLetter = null;
         currentSlotIndex = 0;
 
-        CreateSlots(targetWord.Length);
+        CreateSlots(_targetWord.Length);
         //HideHintPanel(false);
     }
 
@@ -117,6 +118,11 @@ public class WordGameController : MonoBehaviour
             LoadLevel(_currentLevel);
         if (_isHintPanelOpen)
             UpdateHintTitle();
+    }
+
+    private void Update()
+    {
+        GameManager.Instance.UpdateTimer();
     }
 
     private void CreateSlots(int wordLength)
@@ -145,10 +151,11 @@ public class WordGameController : MonoBehaviour
         ShowNextHint();
         else
             ShowHintPanel();
-        }
+    }
 
     private void ShowHintPanel()
     {
+        DOTween.Kill(_hintPanel.transform);
         if (_hintPanel == null) return;
         _isHintPanelOpen = true;
 
@@ -201,10 +208,12 @@ public class WordGameController : MonoBehaviour
 
     private System.Collections.IEnumerator TypeText(string fullText)
     {
+        _sb.Clear();
         _hintText.text = "";
         foreach (char c in fullText)
         {
-            _hintText.text += c;
+            _sb.Append(c);
+            _hintText.text = _sb.ToString();
             yield return new WaitForSeconds(_hintTypeSpeed);
         }
     }
@@ -248,14 +257,22 @@ public class WordGameController : MonoBehaviour
             DOVirtual.DelayedCall(slotPopDuration * 0.5f, () =>
             {
                 slots[currentSlotIndex].SetLetter(letter, slotPopDuration, slotPopScale);
-                AnimateSelectedLetter(letter);
+                var animator = selectedLetterDisplay.transform.parent.GetComponent<SelectedLetterAnimator>();
+                if (animator != null)
+                    animator.OnLetterChanged(letter.ToString());
+                else
+                    selectedLetterDisplay.text = letter.ToString();
                 MoveToNextSlot();
             });
         }
         else
         {
             slots[currentSlotIndex].SetLetter(letter, slotPopDuration, slotPopScale);
-            AnimateSelectedLetter(letter);
+            var animator = selectedLetterDisplay.transform.parent.GetComponent<SelectedLetterAnimator>();
+            if (animator != null)
+                    animator.OnLetterChanged(letter.ToString());
+            else
+                selectedLetterDisplay.text = letter.ToString();
             MoveToNextSlot();
         }
 
@@ -271,42 +288,7 @@ public class WordGameController : MonoBehaviour
             if (!slot.HasLetter()) return false;
         return true;
     }
-
-    private void AnimateSelectedLetter(char newLetter)
-    {
-        if (selectedLetterDisplay == null) return;
-
-        if (previousLetter.HasValue)
-        {
-            selectedLetterDisplay.transform.DOScale(0f, 0.15f)
-                .SetEase(Ease.InBack)
-                .OnComplete(() =>
-                {
-                    selectedLetterDisplay.text = newLetter.ToString();
-                    selectedLetterDisplay.transform.DOScale(letterPopScale, letterPopDuration * 0.6f)
-                        .SetEase(Ease.OutBack)
-                        .OnComplete(() =>
-                        {
-                            selectedLetterDisplay.transform.DOScale(1f, letterPopDuration * 0.4f)
-                                .SetEase(Ease.OutQuad);
-                        });
-                });
-        }
-        else
-        {
-            selectedLetterDisplay.text = newLetter.ToString();
-            selectedLetterDisplay.transform.localScale = Vector3.zero;
-            selectedLetterDisplay.transform.DOScale(letterPopScale, letterPopDuration * 0.6f)
-                .SetEase(Ease.OutBack)
-                .OnComplete(() =>
-                {
-                    selectedLetterDisplay.transform.DOScale(1f, letterPopDuration * 0.4f)
-                        .SetEase(Ease.OutQuad);
-                });
-        }
-        previousLetter = newLetter;
-    }
-
+    
     private void CheckWord()
     {
         isProcessing = true;
@@ -314,8 +296,8 @@ public class WordGameController : MonoBehaviour
         foreach (var slot in slots)
             assembledWord += slot.GetLetter();
 
-        bool isCorrect = assembledWord.Equals(targetWord, StringComparison.OrdinalIgnoreCase);
-        Debug.Log($"Собрано слово: '{assembledWord}', ожидалось: '{targetWord}'");
+        bool isCorrect = assembledWord.Equals(_targetWord, StringComparison.OrdinalIgnoreCase);
+        Debug.Log($"Собрано слово: '{assembledWord}', ожидалось: '{_targetWord}'");
         if(isCorrect) Debug.Log("Молодец");
         
         if (isCorrect)
@@ -342,7 +324,6 @@ public class WordGameController : MonoBehaviour
         seq.OnComplete(() =>
         {
             currentSlotIndex = 0;
-            previousLetter = null;
             selectedLetterDisplay.text = "";
             selectedLetterDisplay.transform.localScale = Vector3.one;
             AnimateCurrentSlot();
