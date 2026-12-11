@@ -6,10 +6,11 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using Manager;
+using UI.Base;
 
 namespace UI.PanelDescription
 {
-    public class PanelDescriptionModel
+    public class PanelDescriptionModel: IPanelDescriptionModel
     {
         public LevelDataJson CurrentLevel { get; set; }
         public List<string> Hints { get; set; } = new List<string>();

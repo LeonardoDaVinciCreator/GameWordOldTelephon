@@ -289,7 +289,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ebf547ea29e2caf4aa21d441ea939dc9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Manager.GameManager
-  _questionsPerRound: 10
+  _questionsPerRound: 1
 --- !u!1 &505513223
 GameObject:
   m_ObjectHideFlags: 0
@@ -1789,6 +1789,7 @@ MonoBehaviour:
   _nameTable: UI
   _themeListParent: {fileID: 763643599}
   _themeButtonPrefab: {fileID: 7611653687205263810, guid: eace985f740d4ea4a9ee4eaba1e187ea, type: 3}
+  _nameGameScene: GameScene
   _soundToggle: {fileID: 1720815308}
   _musicToggle: {fileID: 747280475}
   _languageButton: {fileID: 814295902}

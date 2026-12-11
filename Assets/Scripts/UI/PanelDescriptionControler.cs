@@ -6,24 +6,17 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using Manager;
+using UI.Base;
 
 namespace UI.PanelDescription
 {
-    public class PanelDescriptionControler : MonoBehaviour
+    public class PanelDescriptionControler : BasePanelController<PanelDescriptionView>
     {
-        [SerializeField] private PanelDescriptionView _view;
-        [SerializeField] private UILocalizationKeys _uiKeys;
+        private IPanelDescriptionModel _model = new PanelDescriptionModel();
 
-        private PanelDescriptionModel _model = new PanelDescriptionModel();
-
-         private void Awake()
+        protected override void OnLanguageChanged()
         {
-            // Подписка на кнопки
-            if (_view.CloseButton != null)
-                _view.CloseButton.onClick.AddListener(OnClose);
-
-            // Подписка на смену языка
-            EventSystem.OnLanguageChanged += RefreshCurrentDisplay;
+            RefreshCurrentDisplay();
         }
 
         private void RefreshCurrentDisplay()
@@ -45,15 +38,9 @@ namespace UI.PanelDescription
                 _view.SetDescription(_model.Word);
         }
 
-
-        private void OnDestroy()
-        {
-            EventSystem.OnLanguageChanged -= RefreshCurrentDisplay;
-        }
-
         private void OnClose()
         {
-            _view.Hide();
+            base.OnClose();
         }
     }
 

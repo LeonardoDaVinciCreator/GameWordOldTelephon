@@ -1,3 +1,4 @@
+using DG.Tweening;
 using UnityEngine;
 
 public class ArrangeLetters : MonoBehaviour
@@ -20,6 +21,12 @@ public class ArrangeLetters : MonoBehaviour
     [ContextMenu("Arrange")]
     public void Arrange()
     {
+        foreach (var obj in letterObjects)
+        {
+            if (obj != null)
+                DOTween.Kill(obj.transform);
+        }
+
         if (letterObjects == null || letterObjects.Length == 0)
         {
             Debug.LogError("Нет объектов для расстановки!");
