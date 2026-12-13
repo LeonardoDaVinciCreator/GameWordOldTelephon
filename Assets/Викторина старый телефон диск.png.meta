@@ -529,8 +529,8 @@ TextureImporter:
         \u043F\u043E\u043B\u0435"
       rect:
         serializedVersion: 2
-        x: 2116
-        y: 189
+        x: 2115
+        y: 190
         width: 68
         height: 68
       alignment: 0
@@ -767,6 +767,29 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: "\u0412\u0438\u043A\u0442\u043E\u0440\u0438\u043D\u0430 \u0441\u0442\u0430\u0440\u044B\u0439
+        \u0442\u0435\u043B\u0435\u0444\u043E\u043D \u043A\u0440\u0430\u0441\u043D\u044B\u0439"
+      rect:
+        serializedVersion: 2
+        x: 2213
+        y: 190
+        width: 68
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8ff86c78bf9c1e4c8da131910670f58
+      internalID: -59558169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -822,6 +845,7 @@ TextureImporter:
       "\u0412\u0438\u043A\u0442\u043E\u0440\u0438\u043D\u0430 \u0441\u0442\u0430\u0440\u044B\u0439 \u0442\u0435\u043B\u0435\u0444\u043E\u043D \u0434\u0438\u0441\u043A-Photoroom_53": 89284377
       "\u0412\u0438\u043A\u0442\u043E\u0440\u0438\u043D\u0430 \u0441\u0442\u0430\u0440\u044B\u0439 \u0442\u0435\u043B\u0435\u0444\u043E\u043D \u0434\u0438\u0441\u043A-Photoroom_8": -343915420
       "\u0412\u0438\u043A\u0442\u043E\u0440\u0438\u043D\u0430 \u0441\u0442\u0430\u0440\u044B\u0439 \u0442\u0435\u043B\u0435\u0444\u043E\u043D \u0434\u0438\u0441\u043A-Photoroom_9": -887183843
+      "\u0412\u0438\u043A\u0442\u043E\u0440\u0438\u043D\u0430 \u0441\u0442\u0430\u0440\u044B\u0439 \u0442\u0435\u043B\u0435\u0444\u043E\u043D \u043A\u0440\u0430\u0441\u043D\u044B\u0439": -59558169
       "\u0431\u043E\u043B\u044C\u0448\u043E\u0435 \u043A\u043E\u043B\u044C\u0446\u043E": 38319281
       "\u0431\u0443\u043A\u0432\u0430": 552563182
       "\u0434\u0438\u0441\u043A \u0441 \u0446\u0438\u0444\u0440\u0430\u043C\u0438": -1364172139

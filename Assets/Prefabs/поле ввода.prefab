@@ -37,7 +37,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 42.00397, y: 41.000004}
+  m_SizeDelta: {x: 84.00794, y: 82}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2133263224215221799
 CanvasRenderer:
@@ -90,7 +90,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LetterSlot
   letterText: {fileID: 520484447571503071}
-  backgroundImage: {fileID: 6828036966870752955}
 --- !u!1 &8119040992379866284
 GameObject:
   m_ObjectHideFlags: 0
@@ -158,8 +157,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 90933a1eb7e40584a8cd355d9175c0fd, type: 2}
-  m_sharedMaterial: {fileID: 8935152777963430390, guid: 90933a1eb7e40584a8cd355d9175c0fd, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8a648f3f7f6aeec4cb66177f06498877, type: 2}
+  m_sharedMaterial: {fileID: 3093887632277742988, guid: 8a648f3f7f6aeec4cb66177f06498877, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -183,15 +182,15 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 64
+  m_fontSizeBase: 64
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 17
   m_HorizontalAlignment: 2
-  m_VerticalAlignment: 1024
+  m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
