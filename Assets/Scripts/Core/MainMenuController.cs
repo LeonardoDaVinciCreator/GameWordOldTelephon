@@ -8,6 +8,8 @@ using System.Collections.Generic;
 
 public class MainMenuController : MonoBehaviour
 {
+    [SerializeField] protected UILocalizationKeys _uiKeys;
+
     [Header("Таблица")]
     [SerializeField] private string _nameTable = "UI";
     [Header("Список тем")]
@@ -16,9 +18,14 @@ public class MainMenuController : MonoBehaviour
     [Header("Название игровой сцены")]
     [SerializeField] private string _nameGameScene = "GameScene";
 
+    [Header("Title")]
+    [SerializeField] private TMP_Text _titleText;
+
     [Header("Настройки")]
     [SerializeField] private Toggle _soundToggle;
+    [SerializeField] private TMP_Text _soundToggleText;
     [SerializeField] private Toggle _musicToggle;
+    [SerializeField] private TMP_Text _musicToggleText;
     [SerializeField] private Button _languageButton;
     [SerializeField] private TMP_Text _languageButtonText;
 
@@ -28,6 +35,8 @@ public class MainMenuController : MonoBehaviour
     {
         if (_themeListParent == null) Debug.LogError("_themeListParent не назначен!");
         if (_themeButtonPrefab == null) Debug.LogError("_themeButtonPrefab не назначен!");
+        
+        UpdateTitle();
 
         CreateThemeButtons();
 
@@ -38,6 +47,9 @@ public class MainMenuController : MonoBehaviour
         _soundToggle.onValueChanged.AddListener(OnSoundToggle);
         _musicToggle.onValueChanged.AddListener(OnMusicToggle);
         _languageButton.onClick.AddListener(OnLanguageButton);
+
+        UpdateSoundText();
+        UpdateMusicText();
 
         Events.EventSystem.OnLanguageChanged += OnLanguageChanged;
     }
@@ -104,8 +116,16 @@ public class MainMenuController : MonoBehaviour
 
     private void OnLanguageChanged()
     {
+        UpdateTitle();
         RefreshThemeButtons();
         UpdateLanguageButton();
+        UpdateSoundText();
+        UpdateMusicText();
+    }
+
+    private void UpdateTitle()
+    {
+        _titleText.text = GetLocalized(_uiKeys.mainTitle, "UI");
     }
 
     private void OnThemeSelected(CategoryType category)
@@ -117,6 +137,16 @@ public class MainMenuController : MonoBehaviour
 
     private void OnSoundToggle(bool isOn) => SoundManager.Instance.SetSoundEnabled(isOn);
     private void OnMusicToggle(bool isOn) => SoundManager.Instance.SetMusicEnabled(isOn);
+
+    private void UpdateSoundText()
+    {
+        _soundToggleText.text = GetLocalized(_uiKeys.musicToggle, "UI");
+    }
+    
+    private void UpdateMusicText()
+    {
+        _musicToggleText.text = GetLocalized(_uiKeys.musicToggle, "UI");
+    }
 
     private void OnLanguageButton()
     {
@@ -133,5 +163,10 @@ public class MainMenuController : MonoBehaviour
         string code = LanguageManager.Instance.CurrentLanguage;
         string display = code == "ru" ? "Русский" : (code == "en" ? "English" : code);
         _languageButtonText.text = display;
+    }
+
+    private string GetLocalized(string key, string table)
+    {
+        return LocalizationTranslator.GetLocalizedString(key, table);
     }
 }

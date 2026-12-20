@@ -58,6 +58,18 @@ MonoBehaviour:
     m_Localized: Result
     m_Metadata:
       m_Items: []
+  - m_Id: 55374663088533504
+    m_Localized: Sound
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55374669652619264
+    m_Localized: Music
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55383503121084416
+    m_Localized: Main menu
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

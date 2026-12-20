@@ -55,6 +55,22 @@ MonoBehaviour:
     m_Key: ui_result_lose_message
     m_Metadata:
       m_Items: []
+  - m_Id: 55374663088533504
+    m_Key: ui_sound
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55374669652619264
+    m_Key: ui_music
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55383503121084416
+    m_Key: ui_main_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 55383752199827456
+    m_Key: New Entry 1
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

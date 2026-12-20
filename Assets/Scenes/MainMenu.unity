@@ -501,7 +501,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ebf547ea29e2caf4aa21d441ea939dc9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Manager.GameManager
-  _questionsPerRound: 1
+  _questionsPerRound: 4
 --- !u!1 &605984899
 GameObject:
   m_ObjectHideFlags: 0
@@ -764,12 +764,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5acb57e310ea8f54fb65cd0084090c40, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenuController
+  _uiKeys: {fileID: 11400000, guid: 9fd13a016f22b7147ab1d8d2ac34a884, type: 2}
   _nameTable: UI
   _themeListParent: {fileID: 226967555}
   _themeButtonPrefab: {fileID: 3485972370373330748, guid: f7f506f8f331c2d4db5296fb8e7a4eda, type: 3}
   _nameGameScene: GameScene
+  _titleText: {fileID: 1876717817}
   _soundToggle: {fileID: 1653706356}
+  _soundToggleText: {fileID: 741181824}
   _musicToggle: {fileID: 1366752239}
+  _musicToggleText: {fileID: 1661473608}
   _languageButton: {fileID: 888670579}
   _languageButtonText: {fileID: 888670577}
 --- !u!1 &636244197
@@ -1016,7 +1020,7 @@ GameObject:
   - component: {fileID: 741181825}
   - component: {fileID: 741181824}
   m_Layer: 5
-  m_Name: RestartText
+  m_Name: SoundText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2252,7 +2256,7 @@ GameObject:
   - component: {fileID: 1661473609}
   - component: {fileID: 1661473608}
   m_Layer: 5
-  m_Name: RestartText
+  m_Name: MusicText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2642,7 +2646,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1697919381}
   m_HandleRect: {fileID: 1697919380}
   m_Direction: 2
-  m_Value: 1
+  m_Value: 0
   m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:

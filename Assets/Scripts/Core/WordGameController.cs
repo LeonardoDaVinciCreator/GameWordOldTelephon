@@ -117,7 +117,10 @@ public class WordGameController : MonoBehaviour
         if (_currentLevel != null)
             LoadLevel(_currentLevel);
         if (_isHintPanelOpen)
+        {
+            ShowNextHint();
             UpdateHintTitle();
+        }
     }
 
     private void Update()
