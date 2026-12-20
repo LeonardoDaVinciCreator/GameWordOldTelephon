@@ -21,7 +21,7 @@ namespace Core
 
         public void SetTotalScore(int maxCountMistakes)
         {
-            _totalScore = maxCountMistakes*MultiplierScore;
+            _totalScore = _countWords*maxCountMistakes*MultiplierScore;
         }
 
         public void AddScore(int countMistakes, int maxCountMistakes)
