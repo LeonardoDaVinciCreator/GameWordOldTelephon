@@ -118,8 +118,8 @@ public class WordGameController : MonoBehaviour
             LoadLevel(_currentLevel);
         if (_isHintPanelOpen)
         {
-            ShowNextHint();
             UpdateHintTitle();
+            ShowNextHint();            
         }
     }
 
