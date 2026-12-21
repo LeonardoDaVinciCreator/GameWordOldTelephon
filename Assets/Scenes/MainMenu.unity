@@ -661,7 +661,8 @@ GameObject:
   - component: {fileID: 632951279}
   - component: {fileID: 632951278}
   - component: {fileID: 632951277}
-  - component: {fileID: 632951281}
+  - component: {fileID: 632951283}
+  - component: {fileID: 632951282}
   m_Layer: 5
   m_Name: Canvas (1)
   m_TagString: Untagged
@@ -752,7 +753,7 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
---- !u!114 &632951281
+--- !u!114 &632951282
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -761,15 +762,26 @@ MonoBehaviour:
   m_GameObject: {fileID: 632951276}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5acb57e310ea8f54fb65cd0084090c40, type: 3}
+  m_Script: {fileID: 11500000, guid: da5176ad4880db84e8a8d0ab2fb0b8df, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MainMenuController
+  m_EditorClassIdentifier: Assembly-CSharp::UI.MainMenu.MainMenuController
+  _view: {fileID: 632951283}
   _uiKeys: {fileID: 11400000, guid: 9fd13a016f22b7147ab1d8d2ac34a884, type: 2}
-  _nameTable: UI
+--- !u!114 &632951283
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 632951276}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed9261fb09a5afc4bb1952ac5e617cf2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UI.MainMenu.MainMenuView
+  _titleText: {fileID: 1876717817}
   _themeListParent: {fileID: 226967555}
   _themeButtonPrefab: {fileID: 3485972370373330748, guid: f7f506f8f331c2d4db5296fb8e7a4eda, type: 3}
-  _nameGameScene: GameScene
-  _titleText: {fileID: 1876717817}
   _soundToggle: {fileID: 1653706356}
   _soundToggleText: {fileID: 741181824}
   _musicToggle: {fileID: 1366752239}
