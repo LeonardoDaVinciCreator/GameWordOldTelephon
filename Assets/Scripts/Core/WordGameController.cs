@@ -18,6 +18,9 @@ public class WordGameController : MonoBehaviour
     [SerializeField] private Transform wordSlotsContainer;
     [SerializeField] private GameObject slotPrefab;
 
+    [Header("Кнопка отмены буквы")]
+    [SerializeField] private Button _cancelButtonLetter;
+
     [Header("Панель подсказок")]
     [SerializeField] private GameObject _hintPanel;
     [SerializeField] private TMP_Text _hitTitleText;
@@ -63,6 +66,9 @@ public class WordGameController : MonoBehaviour
         Events.EventSystem.OnLanguageChanged += OnLanguageChanged;
         Events.EventSystem.OnWordReset += ResetSlots;
 
+        if(_cancelButtonLetter != null)
+            _cancelButtonLetter.onClick.AddListener(RemoveLastLetter);
+
         if (_hintButton != null)
             _hintButton.onClick.AddListener(ToggleHintPanel);
 
@@ -85,6 +91,16 @@ public class WordGameController : MonoBehaviour
         Events.EventSystem.OnLanguageChanged -= OnLanguageChanged;
         Events.EventSystem.OnLevelSelected -= LoadLevel;
         Events.EventSystem.OnWordReset -= ResetSlots;
+
+        
+        if(_cancelButtonLetter != null)
+            _cancelButtonLetter.onClick.RemoveAllListeners();
+
+        if (_hintButton != null)
+            _hintButton.onClick.RemoveAllListeners();
+
+        if (_closeHintButton != null)
+            _closeHintButton.onClick.RemoveAllListeners();
     }
 
     private void UpdateHintTitle()
@@ -332,6 +348,32 @@ public class WordGameController : MonoBehaviour
             AnimateCurrentSlot();
             isProcessing = false;
         });
+    }
+
+    private void RemoveLastLetter()
+    {
+        Debug.Log("WordGameController: RemoveLastLetter");
+        //брать текущую букву и если пустой то очищать предыдущую букву
+        //запуск анимации очищения
+        if (isProcessing) return;
+        int targetIndex;
+        
+        if (!slots[currentSlotIndex].HasLetter() && currentSlotIndex > 0)
+        {
+            targetIndex = currentSlotIndex - 1;
+        }
+        else if (slots[currentSlotIndex].HasLetter())
+        {
+            targetIndex = currentSlotIndex;
+        }
+        else
+        {
+            return;
+        }
+        slots[targetIndex].ClearLetter(slotPopDuration * 0.5f);
+        currentSlotIndex = targetIndex;
+        AnimateCurrentSlot();
+        
     }
 
     public void ResetGame()
